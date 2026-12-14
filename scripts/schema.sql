@@ -188,7 +188,7 @@ CREATE INDEX IF NOT EXISTS idx_addresses_cust    ON addresses(customer_id);
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'text2sql_ro') THEN
-        CREATE ROLE text2sql_ro LOGIN PASSWORD 'Text2sql_ro!2026';
+        CREATE ROLE text2sql_ro LOGIN PASSWORD 'YOUR_STRONG_PASSWORD';
     END IF;
 END
 $$;

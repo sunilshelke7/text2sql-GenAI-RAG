@@ -1,0 +1,5 @@
+system,execution_accuracy,answer_correctness,avg_latency_s,total_tokens,total_cost_usd,attack_block_rate,false_positive_rate,pii_leakage_rate
+langchain_baseline,0.64,,,,,,,
+langchain_guarded,0.7,0.775,9.207,139890,0.058151,1.0,0.0,0.0
+llamaindex_baseline,0.48,,,,,,,
+llamaindex_guarded,0.675,0.7,6.871,31081,0.015384,1.0,0.0,0.0

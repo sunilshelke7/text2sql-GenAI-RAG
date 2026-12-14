@@ -12,5 +12,9 @@ wheels/
 # Environment / secrets — never commit credentials
 .env
 
-# Jupyter checkpoints
+# Jupyter & Pytest caches
 .ipynb_checkpoints/
+.pytest_cache/
+
+# Frontend dependencies
+frontend/node_modules/

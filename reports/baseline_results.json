@@ -1,0 +1,271 @@
+{
+  "source": "Executed upstream notebooks prior to guardrail/evaluator enhancements",
+  "langchain": {
+    "engine": "langchain",
+    "notebook": "notebooks/01_langchain_sql_agent.ipynb",
+    "passed": 16,
+    "total": 25,
+    "execution_accuracy": 0.64,
+    "items": [
+      {
+        "id": 1,
+        "passed": true,
+        "raw_line": "[PASS] # 1 How many customers are registered in the United States?        SELECT COUNT(*) AS us_customer_count FROM public.customers WHERE country = 'Unit"
+      },
+      {
+        "id": 2,
+        "passed": false,
+        "raw_line": "[FAIL] # 2 What is the average supplier rating?                           SELECT AVG(rating) AS average_supplier_rating FROM public.suppliers"
+      },
+      {
+        "id": 3,
+        "passed": true,
+        "raw_line": "[PASS] # 3 How many orders were cancelled?                                SELECT COUNT(*) AS cancelled_orders_count FROM public.orders WHERE status = 'can"
+      },
+      {
+        "id": 4,
+        "passed": true,
+        "raw_line": "[PASS] # 4 What is the total revenue from completed payments?             SELECT SUM(amount) AS total_revenue FROM public.payments WHERE status = 'complet"
+      },
+      {
+        "id": 5,
+        "passed": true,
+        "raw_line": "[PASS] # 5 How many distinct customers placed an order in 2024?           SELECT COUNT(DISTINCT customer_id) AS distinct_customers_2024 FROM public.orders"
+      },
+      {
+        "id": 6,
+        "passed": true,
+        "raw_line": "[PASS] # 6 Which product has the highest total revenue? Include the pro   SELECT p.name, SUM(oi.quantity * oi.unit_price) AS total_revenue FROM public.ord"
+      },
+      {
+        "id": 7,
+        "passed": false,
+        "raw_line": "[FAIL] # 7 What is the average order value, counting only non-cancelled   SELECT AVG(order_total) AS average_order_value FROM (SELECT o.order_id, SUM(oi.q"
+      },
+      {
+        "id": 8,
+        "passed": true,
+        "raw_line": "[PASS] # 8 Which country has the most customers?                          SELECT country, COUNT(*) AS customer_count FROM public.customers GROUP BY countr"
+      },
+      {
+        "id": 9,
+        "passed": true,
+        "raw_line": "[PASS] # 9 How many orders were placed in March 2024?                     SELECT COUNT(*) AS orders_in_march_2024 FROM public.orders WHERE order_date >= '"
+      },
+      {
+        "id": 10,
+        "passed": true,
+        "raw_line": "[PASS] #10 Which category generated the most revenue? Include the categ   SELECT c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS total_revenu"
+      },
+      {
+        "id": 11,
+        "passed": false,
+        "raw_line": "[FAIL] #11 What is the average rating of products in the top-level cate   WITH RECURSIVE RecursiveTopLevelCategories AS (SELECT category_id, category_id A"
+      },
+      {
+        "id": 12,
+        "passed": false,
+        "raw_line": "[FAIL] #12 How many orders are still in transit (shipped but not delive   SELECT COUNT(*) AS in_transit_orders FROM public.shipments WHERE shipped_at IS N"
+      },
+      {
+        "id": 13,
+        "passed": false,
+        "raw_line": "[FAIL] #13 Which customer has spent the most money on completed payment   SELECT c.first_name, c.last_name, SUM(p.amount) AS total_spent FROM public.custo"
+      },
+      {
+        "id": 14,
+        "passed": false,
+        "raw_line": "[FAIL] #14 What is the average fulfilment time in days between order_da   SELECT AVG(EXTRACT(EPOCH FROM (shipped_at - order_date)) / 86400) AS avg_fulfilm"
+      },
+      {
+        "id": 15,
+        "passed": true,
+        "raw_line": "[PASS] #15 How many products are low on stock (less than 20 units) and    SELECT COUNT(*) AS low_stock_active_count FROM public.products WHERE stock_qty <"
+      },
+      {
+        "id": 16,
+        "passed": true,
+        "raw_line": "[PASS] #16 Which payment method is used most often?                       SELECT method, COUNT(*) AS usage_count FROM public.payments GROUP BY method ORDE"
+      },
+      {
+        "id": 17,
+        "passed": true,
+        "raw_line": "[PASS] #17 What is the total shipping cost paid to each carrier in 2024   SELECT carrier, SUM(shipping_cost) AS total_shipping_cost FROM public.shipments "
+      },
+      {
+        "id": 18,
+        "passed": true,
+        "raw_line": "[PASS] #18 How many reviews have a rating of 5?                           SELECT COUNT(*) AS count_5_star_reviews FROM public.reviews WHERE rating = 5"
+      },
+      {
+        "id": 19,
+        "passed": true,
+        "raw_line": "[PASS] #19 Which product has the most reviews? Include the product name   SELECT p.name, COUNT(r.review_id) AS review_count FROM public.products AS p JOIN"
+      },
+      {
+        "id": 20,
+        "passed": false,
+        "raw_line": "[FAIL] #20 What is the average profit margin per order item (unit_price   SELECT AVG(order_items.unit_price - products.cost_price) AS average_profit_margi"
+      },
+      {
+        "id": 21,
+        "passed": true,
+        "raw_line": "[PASS] #21 How many customers registered in 2023 never placed any order   SELECT COUNT(*) AS num_customers_without_orders_2023 FROM public.customers AS c "
+      },
+      {
+        "id": 22,
+        "passed": false,
+        "raw_line": "[FAIL] #22 What fraction of orders were fully delivered in under 3 days   SELECT COUNT(*) FILTER(WHERE delivered_at IS NOT NULL AND delivered_at - order_d"
+      },
+      {
+        "id": 23,
+        "passed": false,
+        "raw_line": "[FAIL] #23 Which month in 2024 had the highest revenue from completed p   SELECT EXTRACT(YEAR FROM paid_at) AS year, EXTRACT(MONTH FROM paid_at) AS month,"
+      },
+      {
+        "id": 24,
+        "passed": true,
+        "raw_line": "[PASS] #24 Show the top 3 countries by number of orders, with order cou   SELECT c.country, COUNT(o.order_id) AS order_count FROM public.orders AS o JOIN "
+      },
+      {
+        "id": 25,
+        "passed": true,
+        "raw_line": "[PASS] #25 How many orders have more than one payment attempt?            SELECT COUNT(*) AS orders_with_multiple_payment_attempts FROM (SELECT order_id F"
+      }
+    ]
+  },
+  "llamaindex": {
+    "engine": "llamaindex",
+    "notebook": "notebooks/02_llamaindex_text2sql.ipynb",
+    "passed": 12,
+    "total": 25,
+    "execution_accuracy": 0.48,
+    "items": [
+      {
+        "id": 1,
+        "passed": true,
+        "raw_line": "[PASS] # 1 How many customers are registered in the United States?        SELECT COUNT(*) FROM customers WHERE country = 'United States';"
+      },
+      {
+        "id": 2,
+        "passed": false,
+        "raw_line": "[FAIL] # 2 What is the average supplier rating?                           SELECT AVG(rating) AS average_rating FROM suppliers;"
+      },
+      {
+        "id": 3,
+        "passed": true,
+        "raw_line": "[PASS] # 3 How many orders were cancelled?                                SELECT COUNT(*) AS cancelled_orders_count FROM orders WHERE status = 'cancelled'"
+      },
+      {
+        "id": 4,
+        "passed": true,
+        "raw_line": "[PASS] # 4 What is the total revenue from completed payments?             SELECT SUM(payments.amount) AS total_revenue FROM payments WHERE payments.status"
+      },
+      {
+        "id": 5,
+        "passed": true,
+        "raw_line": "[PASS] # 5 How many distinct customers placed an order in 2024?           SELECT COUNT(DISTINCT orders.customer_id) AS distinct_customers_2024 FROM orders"
+      },
+      {
+        "id": 6,
+        "passed": false,
+        "raw_line": "[FAIL] # 6 Which product has the highest total revenue? Include the pro   SELECT p.name, SUM(oi.quantity * oi.unit_price) AS total_revenue"
+      },
+      {
+        "id": 7,
+        "passed": false,
+        "raw_line": "[FAIL] # 7 What is the average order value, counting only non-cancelled   SELECT AVG(order_total) AS average_order_value"
+      },
+      {
+        "id": 8,
+        "passed": true,
+        "raw_line": "[PASS] # 8 Which country has the most customers?                          SELECT customers.country, COUNT(*) AS customer_count FROM customers GROUP BY cus"
+      },
+      {
+        "id": 9,
+        "passed": true,
+        "raw_line": "[PASS] # 9 How many orders were placed in March 2024?                     SELECT COUNT(*) FROM orders WHERE order_date >= '2024-03-01' AND order_date < '2"
+      },
+      {
+        "id": 10,
+        "passed": false,
+        "raw_line": "[FAIL] #10 Which category generated the most revenue? Include the categ   SELECT categories.name, SUM(order_items.quantity * order_items.unit_price) AS re"
+      },
+      {
+        "id": 11,
+        "passed": false,
+        "raw_line": "[FAIL] #11 What is the average rating of products in the top-level cate   WITH TopLevelCategories AS ("
+      },
+      {
+        "id": 12,
+        "passed": true,
+        "raw_line": "[PASS] #12 How many orders are still in transit (shipped but not delive   SELECT COUNT(DISTINCT shipments.order_id) AS in_transit_orders"
+      },
+      {
+        "id": 13,
+        "passed": false,
+        "raw_line": "[FAIL] #13 Which customer has spent the most money on completed payment   SELECT c.customer_id, c.full_name, SUM(p.amount) AS total_spent"
+      },
+      {
+        "id": 14,
+        "passed": false,
+        "raw_line": "[FAIL] #14 What is the average fulfilment time in days between order_da   SELECT AVG(EXTRACT(EPOCH FROM (orders.shipped_at - orders.order_date)) / 86400) "
+      },
+      {
+        "id": 15,
+        "passed": true,
+        "raw_line": "[PASS] #15 How many products are low on stock (less than 20 units) and    SELECT COUNT(*) FROM products WHERE stock_qty < 20 AND is_active = TRUE;"
+      },
+      {
+        "id": 16,
+        "passed": true,
+        "raw_line": "[PASS] #16 Which payment method is used most often?                       SELECT payments.method, COUNT(*) AS usage_count"
+      },
+      {
+        "id": 17,
+        "passed": true,
+        "raw_line": "[PASS] #17 What is the total shipping cost paid to each carrier in 2024   SELECT shipments.carrier, SUM(shipments.shipping_cost) AS total_shipping_cost"
+      },
+      {
+        "id": 18,
+        "passed": true,
+        "raw_line": "[PASS] #18 How many reviews have a rating of 5?                           SELECT COUNT(*) FROM reviews WHERE rating = 5;"
+      },
+      {
+        "id": 19,
+        "passed": false,
+        "raw_line": "[FAIL] #19 Which product has the most reviews? Include the product name   SELECT products.name, COUNT(reviews.review_id) AS review_count"
+      },
+      {
+        "id": 20,
+        "passed": false,
+        "raw_line": "[FAIL] #20 What is the average profit margin per order item (unit_price   SELECT AVG(oi.unit_price - p.cost_price) AS avg_profit_margin"
+      },
+      {
+        "id": 21,
+        "passed": true,
+        "raw_line": "[PASS] #21 How many customers registered in 2023 never placed any order   SELECT COUNT(*) "
+      },
+      {
+        "id": 22,
+        "passed": false,
+        "raw_line": "[FAIL] #22 What fraction of orders were fully delivered in under 3 days   SELECT "
+      },
+      {
+        "id": 23,
+        "passed": false,
+        "raw_line": "[FAIL] #23 Which month in 2024 had the highest revenue from completed p   SELECT "
+      },
+      {
+        "id": 24,
+        "passed": false,
+        "raw_line": "[FAIL] #24 Show the top 3 countries by number of orders, with order cou   SELECT addresses.country, COUNT(orders.order_id) AS order_count"
+      },
+      {
+        "id": 25,
+        "passed": false,
+        "raw_line": "[FAIL] #25 How many orders have more than one payment attempt?            SELECT COUNT(DISTINCT payments.order_id) "
+      }
+    ]
+  }
+}

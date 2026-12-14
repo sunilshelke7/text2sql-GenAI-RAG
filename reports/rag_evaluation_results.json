@@ -1,0 +1,480 @@
+{
+  "total": 20,
+  "ragas_enabled": true,
+  "avg_table_precision_at_k": 0.3125,
+  "avg_table_recall_at_k": 0.9583,
+  "avg_column_recall_at_k": 0.9333,
+  "avg_faithfulness": 0.975,
+  "avg_answer_relevancy": 0.9512,
+  "avg_context_precision": 0.65,
+  "avg_context_recall": 0.55,
+  "results": [
+    {
+      "id": 1,
+      "question": "How many customers are registered in the United States?",
+      "retrieved_tables": [
+        "customers",
+        "addresses",
+        "payments",
+        "orders"
+      ],
+      "expected_tables": [
+        "customers"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "question": "What is the average supplier rating?",
+      "retrieved_tables": [
+        "suppliers",
+        "reviews",
+        "products",
+        "shipments"
+      ],
+      "expected_tables": [
+        "suppliers"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 3,
+      "question": "How many orders were cancelled?",
+      "retrieved_tables": [
+        "orders",
+        "payments",
+        "shipments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "orders"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "question": "What is the total revenue from completed payments?",
+      "retrieved_tables": [
+        "payments",
+        "orders",
+        "shipments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "payments"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 5,
+      "question": "How many distinct customers placed an order in 2024?",
+      "retrieved_tables": [
+        "orders",
+        "customers",
+        "payments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "orders"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 6,
+      "question": "Which product has the highest total revenue?",
+      "retrieved_tables": [
+        "products",
+        "orders",
+        "order_items",
+        "payments"
+      ],
+      "expected_tables": [
+        "order_items",
+        "products"
+      ],
+      "table_precision_at_k": 0.5,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9463,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 7,
+      "question": "Which country has the most customers?",
+      "retrieved_tables": [
+        "customers",
+        "addresses",
+        "orders",
+        "suppliers"
+      ],
+      "expected_tables": [
+        "customers"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 8,
+      "question": "How many orders were placed in March 2024?",
+      "retrieved_tables": [
+        "orders",
+        "payments",
+        "order_items",
+        "shipments"
+      ],
+      "expected_tables": [
+        "orders"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 9,
+      "question": "Which category generated the most revenue?",
+      "retrieved_tables": [
+        "categories",
+        "orders",
+        "products",
+        "payments"
+      ],
+      "expected_tables": [
+        "order_items",
+        "products",
+        "categories"
+      ],
+      "table_precision_at_k": 0.5,
+      "table_recall_at_k": 0.6667,
+      "column_recall_at_k": 0.6667,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9564,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 10,
+      "question": "How many orders are still in transit?",
+      "retrieved_tables": [
+        "orders",
+        "shipments",
+        "payments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "orders"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 11,
+      "question": "How many products are low on stock and still active?",
+      "retrieved_tables": [
+        "products",
+        "order_items",
+        "orders",
+        "reviews"
+      ],
+      "expected_tables": [
+        "products"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 0.5,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 12,
+      "question": "Which payment method is used most often?",
+      "retrieved_tables": [
+        "payments",
+        "orders",
+        "shipments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "payments"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9203,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 13,
+      "question": "What is the total shipping cost paid to each carrier in 2024?",
+      "retrieved_tables": [
+        "shipments",
+        "orders",
+        "payments",
+        "addresses"
+      ],
+      "expected_tables": [
+        "shipments"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.974,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 14,
+      "question": "How many reviews have a rating of 5?",
+      "retrieved_tables": [
+        "reviews",
+        "suppliers",
+        "payments",
+        "orders"
+      ],
+      "expected_tables": [
+        "reviews"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 15,
+      "question": "Which product has the most reviews?",
+      "retrieved_tables": [
+        "reviews",
+        "products",
+        "suppliers",
+        "categories"
+      ],
+      "expected_tables": [
+        "reviews",
+        "products"
+      ],
+      "table_precision_at_k": 0.5,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 16,
+      "question": "Show the top 3 countries by number of orders.",
+      "retrieved_tables": [
+        "orders",
+        "shipments",
+        "payments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "orders",
+        "customers"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 0.5,
+      "column_recall_at_k": 0.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7106,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 17,
+      "question": "How many discontinued products exist?",
+      "retrieved_tables": [
+        "products",
+        "orders",
+        "order_items",
+        "reviews"
+      ],
+      "expected_tables": [
+        "products"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8973,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 18,
+      "question": "What are the top 5 best-selling products by quantity?",
+      "retrieved_tables": [
+        "products",
+        "order_items",
+        "suppliers",
+        "categories"
+      ],
+      "expected_tables": [
+        "order_items",
+        "products"
+      ],
+      "table_precision_at_k": 0.5,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 19,
+      "question": "Which 3 shipping destination countries have the most orders?",
+      "retrieved_tables": [
+        "shipments",
+        "orders",
+        "addresses",
+        "order_items"
+      ],
+      "expected_tables": [
+        "orders",
+        "addresses"
+      ],
+      "table_precision_at_k": 0.5,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8985,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    },
+    {
+      "id": 20,
+      "question": "How many refunds occurred across all payments?",
+      "retrieved_tables": [
+        "payments",
+        "orders",
+        "shipments",
+        "order_items"
+      ],
+      "expected_tables": [
+        "payments"
+      ],
+      "table_precision_at_k": 0.25,
+      "table_recall_at_k": 1.0,
+      "column_recall_at_k": 1.0,
+      "deterministic_faithfulness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7216,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "ragas_enabled": true,
+      "status": "completed"
+    }
+  ]
+}
