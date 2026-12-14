@@ -82,7 +82,49 @@ User Question (Streamlit 3-Page UI  /  FastAPI REST API)
 
 ---
 
-## 3. Dual-Database Setup: Neon E-Commerce + Live Odoo 19 ERP
+## 3. How Text-to-SQL Works End-to-End (Beyond the Database)
+
+Rather than sending a raw prompt straight to a database, every user question passes through a **6-stage AI pipeline**:
+
+1. **Input Validation & Sanitization (`InputGuard`):**
+   - Validates length/non-empty input via Pydantic, blocks leaked API keys or DB URIs, detects prompt injections/jailbreaks, classifies intent (`read_only` vs `unauthorized_write` vs `irrelevant`), and masks PII (emails, phones, SSNs, cards) using **Microsoft Presidio** before any external LLM or Langfuse call.
+2. **Schema Grounding & RAG Retrieval (`RetrievalGuard` + Agent Tools / `ObjectIndex`):**
+   - **LangChain Agent path:** Calls `sql_list_tables` -> `sql_get_schema` to dynamically inspect table DDL, `COMMENT ON` business rules, foreign keys, and sanitized sample rows before writing SQL.
+   - **LlamaIndex RAG path:** Embeds table descriptions (`text-embedding-3-small`) into an in-memory `ObjectIndex` vector store and uses column-value retrievers (`cols_retrievers`) so natural-language terms like `"US"` or `"confirmed"` ground cleanly to exact database literals (`'United States'`, `'sale'`).
+   - `RetrievalGuard` filters unauthorized tables/columns, blocks out-of-domain questions (e.g., payroll) with a clarification response, and strips indirect prompt-injection text from metadata or sample rows.
+3. **SQL Synthesis & Self-Review:**
+   - **LangChain** reviews its draft query via `sql_check_query` (catching `NOT IN` + `NULL`, wrong join directions, or timestamp mismatches) and automatically retries if SQL returns an error.
+   - **LlamaIndex** synthesizes PostgreSQL using `SQLTableRetrieverQueryEngine(..., sql_only=True)` and runs a 1-retry LLM repair loop if execution fails.
+4. **Deterministic AST Validation (`SQLGuard`) + Manual HITL:**
+   - Before touching PostgreSQL, **SQLGlot** parses the AST to enforce: single `SELECT` only, table & column allowlists, no `SELECT *`/aliases/subqueries over PII columns, no dangerous functions (`pg_sleep`, `dblink`), and strict `LIMIT <= 100`.
+   - Permitted non-aggregated row-level queries over sensitive tables pause with LangGraph `InMemorySaver` (`thread_id`) so a human reviewer can **Approve** or **Reject** the generated SQL in Streamlit.
+5. **Read-Only Execution & Output Verification (`OutputGuard`):**
+   - Queries run inside a transaction with `SET LOCAL statement_timeout` under least-privilege roles (`text2sql_ro` or `odoo_ai_ro`).
+   - `OutputGuard` masks any residual PII/secrets in returned rows before LLM summarization, prevents hallucinated numbers on empty results, and checks numerical consistency between the final answer and actual SQL rows.
+6. **Observability & Automated Benchmarking:**
+   - Every run emits redacted traces, latency splits (`db_latency_s` vs `llm_latency_s`), token usage, and USD cost to **Langfuse** under isolated session prefixes (`app-chat`, `sql-eval`, `rag-eval`, `security-eval`).
+
+---
+
+## 4. External Resources, APIs & Services
+
+| Resource | Role in Architecture | Official Link |
+|---|---|---|
+| **OpenAI API** (`gpt-4.1-mini`, `text-embedding-3-small`) | LLM reasoning, SQL generation/checking, answer synthesis, RAG schema embeddings, and RAGAS judge | [platform.openai.com](https://platform.openai.com/) |
+| **Neon Serverless PostgreSQL** | Cloud PostgreSQL hosting the 10-table e-commerce warehouse (`text2sql_ro` pooled endpoint) | [neon.tech](https://neon.tech/) |
+| **Odoo 19 ERP + PostgreSQL 17** | Live local ERP system (`test_to_sql_rag`) exposed via column-level `SELECT` role (`odoo_ai_ro`) | [odoo.com](https://www.odoo.com/) |
+| **Langfuse Cloud** | LLM tracing (`CallbackHandler` + OpenInference OTLP), session filtering, and eval score dashboards | [langfuse.com](https://langfuse.com/) |
+| **LangChain & LangGraph** | Tool-calling SQL agent (`create_agent`) and stateful `InMemorySaver` HITL checkpoints | [python.langchain.com](https://python.langchain.com/) |
+| **LlamaIndex** | Semantic `ObjectIndex` table retrieval and `cols_retrievers` entity grounding | [docs.llamaindex.ai](https://docs.llamaindex.ai/) |
+| **SQLGlot** | Deterministic PostgreSQL AST parser and SQL security policy enforcement | [sqlglot.com](https://sqlglot.com/) |
+| **Microsoft Presidio** | PII detection and anonymization across user inputs, DB rows, and generated answers | [microsoft.github.io/presidio](https://microsoft.github.io/presidio/) |
+| **RAGAS** | Automated RAG metrics (`Faithfulness`, `AnswerRelevancy`, `ContextPrecision`, `ContextRecall`) | [docs.ragas.io](https://docs.ragas.io/) |
+| **FastAPI & Streamlit** | REST backend (`/query`, `/query/approve`, `/query/reject`, eval endpoints) and 3-page interactive UI | [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) · [streamlit.io](https://streamlit.io/) |
+| **Teaching Starter Inspiration** | Initial Neon e-commerce schema & teaching notebooks adapted and extended for this system | [sourangshupal/text2sql-genai](https://github.com/sourangshupal/text2sql-genai) |
+
+---
+
+## 5. Dual-Database Setup: Neon E-Commerce + Live Odoo 19 ERP
 
 | Data Source | Role & Security Boundary | Authorized Tables | Key Capabilities |
 |---|---|---|---|
@@ -96,7 +138,7 @@ Question: *"Show the last 2 sale orders with customer name and purchased product
 
 ---
 
-## 4. Actual Measured Benchmarks (`reports/`)
+## 6. Actual Measured Benchmarks (`reports/`)
 
 All evaluations ran live against Neon (`text2sql_ro`, `40,000` orders) using **`gpt-4.1-mini`** and **`text-embedding-3-small`**. Zero numbers are fabricated; full JSON/CSV outputs live in [`reports/`](reports/comparison_summary.csv).
 
@@ -137,7 +179,7 @@ All evaluations ran live against Neon (`text2sql_ro`, `40,000` orders) using **`
 
 ---
 
-## 5. Technology Stack
+## 7. Technology Stack
 
 - **LLMs & Embeddings:** OpenAI (`gpt-4.1-mini`, `text-embedding-3-small`)
 - **Frameworks:** LangChain (`create_agent`), LangGraph (`InMemorySaver` HITL checkpointing), LlamaIndex (`SQLTableRetrieverQueryEngine`, `ObjectIndex`, `cols_retrievers`)
@@ -148,7 +190,7 @@ All evaluations ran live against Neon (`text2sql_ro`, `40,000` orders) using **`
 
 ---
 
-## 6. Repository Layout
+## 8. Repository Layout
 
 ```text
 text2sql-GenAI-RAG/
@@ -197,7 +239,7 @@ text2sql-GenAI-RAG/
 
 ---
 
-## 7. Quickstart & Commands
+## 9. Quickstart & Commands
 
 ### 1. Environment Setup
 ```powershell
@@ -246,7 +288,7 @@ docker compose up --build
 
 ---
 
-## 8. Known Limitations & Future Improvements
+## 10. Known Limitations & Future Improvements
 
 - **Gold SQL vs. Schema Comment Ambiguity:** On benchmark questions #6, #10, and #19, `COMMENT ON COLUMN orders.status` instructs agents to exclude cancelled orders while reference `gold_sql` queries did not filter `orders.status`, and `GROUP BY name` vs. `GROUP BY id` differs when synthetic product/customer names collide.
 - **LLM Guard Dependency Compatibility:** `llm-guard==0.3.14` requires PyTorch/Transformers (~2 GB+) and downgrades `faker`/`tiktoken`/`regex`, so `enable_llm_guard` defaults to `False` while a fast, dependency-light structural + heuristic detector runs by default (and `llm-guard` remains toggleable).
